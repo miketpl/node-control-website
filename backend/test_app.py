@@ -859,10 +859,11 @@ class LicenceApiTests(unittest.TestCase):
         self.assertEqual(
             lines[0],
             "day\tfree_section_view\tfree_form_start\tfree_form_submit\t"
-            "form_start/section_view\tsubmit/form_start",
+            "form_start/section_view\tsubmit/form_start\t"
+            "app_first_launch\tapp_activation_dialog_shown",
         )
-        self.assertTrue(lines[1].startswith(yesterday + "\t2\t0\t0\t0.0%\t-"))
-        self.assertTrue(lines[2].startswith(today + "\t10\t4\t1\t40.0%\t25.0%"))
+        self.assertEqual(lines[1], yesterday + "\t2\t0\t0\t0.0%\t-\t0\t0")
+        self.assertEqual(lines[2], today + "\t10\t4\t1\t40.0%\t25.0%\t0\t0")
         db = get_db()
         still = db.execute(
             "SELECT count FROM funnel_daily WHERE day = ? AND event = ?",
@@ -1168,7 +1169,7 @@ class LicenceApiTests(unittest.TestCase):
             else:
                 os.environ["DB_PATH"] = previous
         total_lines = totals.getvalue().strip().splitlines()
-        self.assertTrue(total_lines[1].startswith(uk_today + "\t10\t0\t0\t"))
+        self.assertEqual(total_lines[1], uk_today + "\t10\t0\t0\t0.0%\t-\t0\t0")
         split_lines = split.getvalue().strip().splitlines()
         self.assertEqual(
             split_lines[0], "day\tutm_source\tutm_campaign\tutm_content\tevent\tcount"
@@ -1180,6 +1181,219 @@ class LicenceApiTests(unittest.TestCase):
                 f"{uk_today}\tnone\tnone\tnone\tfree_section_view\t4",
             ],
         )
+
+    def test_app_funnel_events_count_without_storing_an_address(self):
+        self.assertIn("app_first_launch", api.FUNNEL_EVENTS)
+        self.assertIn("app_activation_dialog_shown", api.FUNNEL_EVENTS)
+        headers = {"CF-Connecting-IP": "203.0.113.90"}
+        plain = self.client.post(
+            "/api/funnel-event",
+            data=b"app_first_launch",
+            content_type="text/plain",
+            headers=headers,
+        )
+        self.assertEqual(plain.status_code, 204)
+        self.assertEqual(plain.get_data(), b"")
+        bare_json = self.client.post(
+            "/api/funnel-event",
+            json={"event": "app_first_launch"},
+            headers=headers,
+        )
+        self.assertEqual(bare_json.status_code, 204)
+        tagged = self.client.post(
+            "/api/funnel-event",
+            data=json.dumps({
+                "event": "app_first_launch",
+                "utm_source": "Desktop",
+                "utm_campaign": "first-run",
+            }),
+            content_type="text/plain",
+            headers=headers,
+        )
+        self.assertEqual(tagged.status_code, 204)
+        dialog_plain = self.client.post(
+            "/api/funnel-event",
+            data=b"app_activation_dialog_shown",
+            content_type="text/plain",
+            headers=headers,
+        )
+        self.assertEqual(dialog_plain.status_code, 204)
+        dialog_json = self.client.post(
+            "/api/funnel-event",
+            json={
+                "event": "app_activation_dialog_shown",
+                "utm_source": "desktop",
+                "utm_campaign": "first-run",
+                "utm_content": "dialog",
+            },
+            headers=headers,
+        )
+        self.assertEqual(dialog_json.status_code, 204)
+        dialog_again = self.client.post(
+            "/api/funnel-event",
+            data=json.dumps({
+                "event": "app_activation_dialog_shown",
+                "utm_source": "desktop",
+                "utm_campaign": "first-run",
+                "utm_content": "dialog",
+            }),
+            content_type="text/plain",
+            headers=headers,
+        )
+        self.assertEqual(dialog_again.status_code, 204)
+
+        api.reset_funnel_limits()
+        original = api.FUNNEL_IP_LIMIT
+        api.FUNNEL_IP_LIMIT = 1
+        try:
+            limited = {"CF-Connecting-IP": "198.51.100.20"}
+            allowed = self.client.post(
+                "/api/funnel-event",
+                data=b"app_first_launch",
+                content_type="text/plain",
+                headers=limited,
+            )
+            blocked = self.client.post(
+                "/api/funnel-event",
+                data=b"app_activation_dialog_shown",
+                content_type="text/plain",
+                headers=limited,
+            )
+            other = self.client.post(
+                "/api/funnel-event",
+                data=b"app_first_launch",
+                content_type="text/plain",
+                headers={"CF-Connecting-IP": "198.51.100.21"},
+            )
+            self.assertEqual(allowed.status_code, 204)
+            self.assertEqual(blocked.status_code, 204)
+            self.assertEqual(other.status_code, 204)
+        finally:
+            api.FUNNEL_IP_LIMIT = original
+
+        db = get_db()
+        cols = [row["name"] for row in db.execute("PRAGMA table_info(funnel_daily)")]
+        rows = db.execute(
+            """
+            SELECT day, event, utm_source, utm_campaign, utm_content, count
+            FROM funnel_daily ORDER BY event, utm_source, utm_campaign, utm_content
+            """
+        ).fetchall()
+        rate_rows = db.execute(
+            "SELECT COUNT(*) AS c FROM rate_limits WHERE bucket LIKE '%funnel%'"
+        ).fetchone()["c"]
+        db.close()
+        stored = json.dumps([tuple(row) for row in rows])
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        self.assertEqual(
+            cols, ["day", "event", "utm_source", "utm_campaign", "utm_content", "count"]
+        )
+        self.assertEqual(
+            [tuple(row) for row in rows],
+            [
+                (today, "app_activation_dialog_shown", "desktop", "first-run", "dialog", 2),
+                (today, "app_activation_dialog_shown", "none", "none", "none", 1),
+                (today, "app_first_launch", "desktop", "first-run", "none", 1),
+                (today, "app_first_launch", "none", "none", "none", 4),
+            ],
+        )
+        self.assertNotIn("203.0.113.90", stored)
+        self.assertNotIn("198.51.100.20", stored)
+        self.assertNotIn("198.51.100.21", stored)
+        self.assertEqual(rate_rows, 0)
+
+    def test_funnel_command_shows_app_events_after_the_existing_columns(self):
+        from datetime import timedelta
+        from zoneinfo import ZoneInfo
+        import admin_cli
+        uk_today = datetime.now(ZoneInfo("Europe/London")).date()
+        yesterday = (uk_today - timedelta(days=1)).isoformat()
+        today = uk_today.isoformat()
+        db = get_db()
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_first_launch', 2)",
+            (yesterday,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_activation_dialog_shown', 1)",
+            (yesterday,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'free_section_view', 8)",
+            (today,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'free_form_start', 2)",
+            (today,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'free_form_submit', 1)",
+            (today,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_first_launch', 3)",
+            (today,),
+        )
+        db.execute(
+            """
+            INSERT INTO funnel_daily (day, event, utm_source, utm_campaign, utm_content, count)
+            VALUES (?, 'app_first_launch', 'linkedin', 'launch', 'post', 2)
+            """,
+            (today,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_activation_dialog_shown', 4)",
+            (today,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'free_page_view', 9)",
+            (today,),
+        )
+        db.commit()
+        db.close()
+        previous = os.environ.get("DB_PATH")
+        os.environ["DB_PATH"] = app.config["DB_PATH"]
+        try:
+            with patch("sys.stdout", new_callable=StringIO) as totals:
+                admin_cli.cmd_funnel(argparse.Namespace(days=2, by_campaign=False, trial=False))
+            with patch("sys.stdout", new_callable=StringIO) as split:
+                admin_cli.cmd_funnel(argparse.Namespace(days=2, by_campaign=True, trial=False))
+            with patch("sys.stdout", new_callable=StringIO) as trial_out:
+                admin_cli.cmd_funnel(argparse.Namespace(days=2, by_campaign=False, trial=True))
+        finally:
+            if previous is None:
+                os.environ.pop("DB_PATH", None)
+            else:
+                os.environ["DB_PATH"] = previous
+        lines = totals.getvalue().strip().splitlines()
+        self.assertEqual(
+            lines[0],
+            "day\tfree_section_view\tfree_form_start\tfree_form_submit\t"
+            "form_start/section_view\tsubmit/form_start\t"
+            "app_first_launch\tapp_activation_dialog_shown",
+        )
+        self.assertEqual(lines[1], yesterday + "\t0\t0\t0\t-\t-\t2\t1")
+        self.assertEqual(lines[2], today + "\t8\t2\t1\t25.0%\t50.0%\t5\t4")
+        self.assertNotIn("free_page_view", totals.getvalue())
+        split_lines = split.getvalue().strip().splitlines()
+        self.assertEqual(
+            split_lines[0], "day\tutm_source\tutm_campaign\tutm_content\tevent\tcount"
+        )
+        self.assertEqual(
+            split_lines[1:],
+            [
+                f"{yesterday}\tnone\tnone\tnone\tapp_activation_dialog_shown\t1",
+                f"{yesterday}\tnone\tnone\tnone\tapp_first_launch\t2",
+                f"{today}\tlinkedin\tlaunch\tpost\tapp_first_launch\t2",
+                f"{today}\tnone\tnone\tnone\tapp_activation_dialog_shown\t4",
+                f"{today}\tnone\tnone\tnone\tapp_first_launch\t3",
+                f"{today}\tnone\tnone\tnone\tfree_form_start\t2",
+                f"{today}\tnone\tnone\tnone\tfree_form_submit\t1",
+                f"{today}\tnone\tnone\tnone\tfree_page_view\t9",
+                f"{today}\tnone\tnone\tnone\tfree_section_view\t8",
+            ],
+        )
+        self.assertEqual(trial_out.getvalue().strip(), "day\tevent\tcount")
 
     def test_migration_keeps_an_existing_row_on_the_old_schema(self):
         old = tempfile.NamedTemporaryFile(prefix="nc-old-lic-", suffix=".db", delete=False)
