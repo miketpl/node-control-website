@@ -596,7 +596,8 @@ FUNNEL_EVENTS = (
     "free_optin_confirmed",
     "free_optin_unsubscribed",
     "app_first_launch",
-    "app_activation_dialog_shown",
+    "app_first_device_added",
+    "app_first_task_run",
 )
 FUNNEL_IP_LIMIT = 30
 FUNNEL_IP_WINDOW = 60

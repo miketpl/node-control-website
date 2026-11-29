@@ -101,7 +101,7 @@ Professional is £25/month, or £255/year (£21.25/mo billed annually, save 15%)
 ### Security
 
 - [How credentials are stored](https://nodecontrol.io/docs/security/credential-storage.html): Passwords and API keys are encrypted on the machine. The master key is held in the macOS Keychain or Windows Credential Manager. The database stores the blob.
-- [What leaves your laptop](https://nodecontrol.io/docs/security/data-and-privacy.html): What Node Control sends off the laptop: licence checks, usage statistics, AI requests, unattended logins, and update checks.
+- [What leaves your laptop](https://nodecontrol.io/docs/security/data-and-privacy.html): What Node Control sends off the laptop: licence checks, usage statistics, anonymous milestone counts, AI requests, unattended logins, and update checks.
 - [Safe Mode (security view)](https://nodecontrol.io/docs/security/safe-mode.html): Safe Mode rechecks a config-changing task before credentials or a connection. A refusal is marked Blocked: Safe Mode is on. Read-only tasks still run.
 - [Audit log](https://nodecontrol.io/docs/security/audit-log.html): Node Control writes no plain-text audit log. Find Device port actions on Pro are stored in the local database. SSH session recording is off until you enable it.
 

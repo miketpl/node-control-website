@@ -16,9 +16,17 @@ Usage statistics contain no personal or network data. They are linked to your li
 
 A session row holds how long the app ran, how many connections it opened, how many errors it counted, and counts of tasks. It also holds the app version, OS family, OS major version, and architecture. The row is stored against the licence and the install id. The server drops a user name, company, hostname, or machine id if one is sent. The stored counts do not include device configs, hostnames, IP addresses, or the contents of the network.
 
-Turn it off under **Settings → Privacy** by clearing **Send anonymous usage statistics**. You can delete the session rows from the app, or by emailing privacy@nodecontrol.io.
+Turn it off under **Settings → Privacy** by clearing **Send anonymous usage statistics**. You can delete the session rows from the app, or by emailing privacy@nodecontrol.io. Turning that switch off stops the session usage counts. It does not stop the three one-time anonymous milestone counts below.
 
 Session rows are kept for 365 days, then folded into monthly totals. Those totals are edition, version, OS family, and the counts. They do not include the licence or the install id.
+
+## Milestone counts
+
+The app sends three anonymous, one-time milestone counts to api.nodecontrol.io: first launch, first device added, and first task run.
+
+Each ping contains only the event name. It does not contain a licence key, an install id, an email address, device details, or network data. The server stores only a daily aggregate count.
+
+These three anonymous milestone counts are separate from the optional usage-statistics switch in Settings. Turning usage statistics off stops the session usage counts. It does not stop these three one-time anonymous counts.
 
 ## AI requests and the anonymiser
 

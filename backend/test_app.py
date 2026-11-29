@@ -860,10 +860,10 @@ class LicenceApiTests(unittest.TestCase):
             lines[0],
             "day\tfree_section_view\tfree_form_start\tfree_form_submit\t"
             "form_start/section_view\tsubmit/form_start\t"
-            "app_first_launch\tapp_activation_dialog_shown",
+            "app_first_launch\tapp_first_device_added\tapp_first_task_run",
         )
-        self.assertEqual(lines[1], yesterday + "\t2\t0\t0\t0.0%\t-\t0\t0")
-        self.assertEqual(lines[2], today + "\t10\t4\t1\t40.0%\t25.0%\t0\t0")
+        self.assertEqual(lines[1], yesterday + "\t2\t0\t0\t0.0%\t-\t0\t0\t0")
+        self.assertEqual(lines[2], today + "\t10\t4\t1\t40.0%\t25.0%\t0\t0\t0")
         db = get_db()
         still = db.execute(
             "SELECT count FROM funnel_daily WHERE day = ? AND event = ?",
@@ -1169,7 +1169,7 @@ class LicenceApiTests(unittest.TestCase):
             else:
                 os.environ["DB_PATH"] = previous
         total_lines = totals.getvalue().strip().splitlines()
-        self.assertEqual(total_lines[1], uk_today + "\t10\t0\t0\t0.0%\t-\t0\t0")
+        self.assertEqual(total_lines[1], uk_today + "\t10\t0\t0\t0.0%\t-\t0\t0\t0")
         split_lines = split.getvalue().strip().splitlines()
         self.assertEqual(
             split_lines[0], "day\tutm_source\tutm_campaign\tutm_content\tevent\tcount"
@@ -1184,7 +1184,9 @@ class LicenceApiTests(unittest.TestCase):
 
     def test_app_funnel_events_count_without_storing_an_address(self):
         self.assertIn("app_first_launch", api.FUNNEL_EVENTS)
-        self.assertIn("app_activation_dialog_shown", api.FUNNEL_EVENTS)
+        self.assertIn("app_first_device_added", api.FUNNEL_EVENTS)
+        self.assertIn("app_first_task_run", api.FUNNEL_EVENTS)
+        self.assertNotIn("app_activation_dialog_shown", api.FUNNEL_EVENTS)
         headers = {"CF-Connecting-IP": "203.0.113.90"}
         plain = self.client.post(
             "/api/funnel-event",
@@ -1211,36 +1213,56 @@ class LicenceApiTests(unittest.TestCase):
             headers=headers,
         )
         self.assertEqual(tagged.status_code, 204)
-        dialog_plain = self.client.post(
+        device_plain = self.client.post(
+            "/api/funnel-event",
+            data=b"app_first_device_added",
+            content_type="text/plain",
+            headers=headers,
+        )
+        self.assertEqual(device_plain.status_code, 204)
+        device_json = self.client.post(
+            "/api/funnel-event",
+            json={
+                "event": "app_first_device_added",
+                "utm_source": "desktop",
+                "utm_campaign": "first-run",
+                "utm_content": "device",
+            },
+            headers=headers,
+        )
+        self.assertEqual(device_json.status_code, 204)
+        task_plain = self.client.post(
+            "/api/funnel-event",
+            data=b"app_first_task_run",
+            content_type="text/plain",
+            headers=headers,
+        )
+        self.assertEqual(task_plain.status_code, 204)
+        task_json = self.client.post(
+            "/api/funnel-event",
+            data=json.dumps({
+                "event": "app_first_task_run",
+                "utm_source": "desktop",
+                "utm_campaign": "first-run",
+                "utm_content": "task",
+            }),
+            content_type="text/plain",
+            headers=headers,
+        )
+        self.assertEqual(task_json.status_code, 204)
+        rejected_plain = self.client.post(
             "/api/funnel-event",
             data=b"app_activation_dialog_shown",
             content_type="text/plain",
             headers=headers,
         )
-        self.assertEqual(dialog_plain.status_code, 204)
-        dialog_json = self.client.post(
+        self.assertEqual(rejected_plain.status_code, 204)
+        rejected_json = self.client.post(
             "/api/funnel-event",
-            json={
-                "event": "app_activation_dialog_shown",
-                "utm_source": "desktop",
-                "utm_campaign": "first-run",
-                "utm_content": "dialog",
-            },
+            json={"event": "app_activation_dialog_shown"},
             headers=headers,
         )
-        self.assertEqual(dialog_json.status_code, 204)
-        dialog_again = self.client.post(
-            "/api/funnel-event",
-            data=json.dumps({
-                "event": "app_activation_dialog_shown",
-                "utm_source": "desktop",
-                "utm_campaign": "first-run",
-                "utm_content": "dialog",
-            }),
-            content_type="text/plain",
-            headers=headers,
-        )
-        self.assertEqual(dialog_again.status_code, 204)
+        self.assertEqual(rejected_json.status_code, 204)
 
         api.reset_funnel_limits()
         original = api.FUNNEL_IP_LIMIT
@@ -1255,13 +1277,13 @@ class LicenceApiTests(unittest.TestCase):
             )
             blocked = self.client.post(
                 "/api/funnel-event",
-                data=b"app_activation_dialog_shown",
+                data=b"app_first_device_added",
                 content_type="text/plain",
                 headers=limited,
             )
             other = self.client.post(
                 "/api/funnel-event",
-                data=b"app_first_launch",
+                data=b"app_first_task_run",
                 content_type="text/plain",
                 headers={"CF-Connecting-IP": "198.51.100.21"},
             )
@@ -1291,12 +1313,15 @@ class LicenceApiTests(unittest.TestCase):
         self.assertEqual(
             [tuple(row) for row in rows],
             [
-                (today, "app_activation_dialog_shown", "desktop", "first-run", "dialog", 2),
-                (today, "app_activation_dialog_shown", "none", "none", "none", 1),
+                (today, "app_first_device_added", "desktop", "first-run", "device", 1),
+                (today, "app_first_device_added", "none", "none", "none", 1),
                 (today, "app_first_launch", "desktop", "first-run", "none", 1),
-                (today, "app_first_launch", "none", "none", "none", 4),
+                (today, "app_first_launch", "none", "none", "none", 3),
+                (today, "app_first_task_run", "desktop", "first-run", "task", 1),
+                (today, "app_first_task_run", "none", "none", "none", 2),
             ],
         )
+        self.assertNotIn("app_activation_dialog_shown", stored)
         self.assertNotIn("203.0.113.90", stored)
         self.assertNotIn("198.51.100.20", stored)
         self.assertNotIn("198.51.100.21", stored)
@@ -1315,7 +1340,11 @@ class LicenceApiTests(unittest.TestCase):
             (yesterday,),
         )
         db.execute(
-            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_activation_dialog_shown', 1)",
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_first_device_added', 1)",
+            (yesterday,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_first_task_run', 7)",
             (yesterday,),
         )
         db.execute(
@@ -1342,7 +1371,11 @@ class LicenceApiTests(unittest.TestCase):
             (today,),
         )
         db.execute(
-            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_activation_dialog_shown', 4)",
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_first_device_added', 4)",
+            (today,),
+        )
+        db.execute(
+            "INSERT INTO funnel_daily (day, event, count) VALUES (?, 'app_first_task_run', 6)",
             (today,),
         )
         db.execute(
@@ -1370,11 +1403,12 @@ class LicenceApiTests(unittest.TestCase):
             lines[0],
             "day\tfree_section_view\tfree_form_start\tfree_form_submit\t"
             "form_start/section_view\tsubmit/form_start\t"
-            "app_first_launch\tapp_activation_dialog_shown",
+            "app_first_launch\tapp_first_device_added\tapp_first_task_run",
         )
-        self.assertEqual(lines[1], yesterday + "\t0\t0\t0\t-\t-\t2\t1")
-        self.assertEqual(lines[2], today + "\t8\t2\t1\t25.0%\t50.0%\t5\t4")
+        self.assertEqual(lines[1], yesterday + "\t0\t0\t0\t-\t-\t2\t1\t7")
+        self.assertEqual(lines[2], today + "\t8\t2\t1\t25.0%\t50.0%\t5\t4\t6")
         self.assertNotIn("free_page_view", totals.getvalue())
+        self.assertNotIn("app_activation_dialog_shown", totals.getvalue())
         split_lines = split.getvalue().strip().splitlines()
         self.assertEqual(
             split_lines[0], "day\tutm_source\tutm_campaign\tutm_content\tevent\tcount"
@@ -1382,11 +1416,13 @@ class LicenceApiTests(unittest.TestCase):
         self.assertEqual(
             split_lines[1:],
             [
-                f"{yesterday}\tnone\tnone\tnone\tapp_activation_dialog_shown\t1",
+                f"{yesterday}\tnone\tnone\tnone\tapp_first_device_added\t1",
                 f"{yesterday}\tnone\tnone\tnone\tapp_first_launch\t2",
+                f"{yesterday}\tnone\tnone\tnone\tapp_first_task_run\t7",
                 f"{today}\tlinkedin\tlaunch\tpost\tapp_first_launch\t2",
-                f"{today}\tnone\tnone\tnone\tapp_activation_dialog_shown\t4",
+                f"{today}\tnone\tnone\tnone\tapp_first_device_added\t4",
                 f"{today}\tnone\tnone\tnone\tapp_first_launch\t3",
+                f"{today}\tnone\tnone\tnone\tapp_first_task_run\t6",
                 f"{today}\tnone\tnone\tnone\tfree_form_start\t2",
                 f"{today}\tnone\tnone\tnone\tfree_form_submit\t1",
                 f"{today}\tnone\tnone\tnone\tfree_page_view\t9",

@@ -447,18 +447,19 @@ def cmd_funnel(args):
     print(
         "day\tfree_section_view\tfree_form_start\tfree_form_submit\t"
         "form_start/section_view\tsubmit/form_start\t"
-        "app_first_launch\tapp_activation_dialog_shown"
+        "app_first_launch\tapp_first_device_added\tapp_first_task_run"
     )
     for day in window:
         view = counts.get((day, "free_section_view"), 0)
         start = counts.get((day, "free_form_start"), 0)
         submit = counts.get((day, "free_form_submit"), 0)
         first_launch = counts.get((day, "app_first_launch"), 0)
-        dialog_shown = counts.get((day, "app_activation_dialog_shown"), 0)
+        first_device = counts.get((day, "app_first_device_added"), 0)
+        first_task = counts.get((day, "app_first_task_run"), 0)
         print(
             f"{day}\t{view}\t{start}\t{submit}\t"
             f"{_funnel_ratio(start, view)}\t{_funnel_ratio(submit, start)}\t"
-            f"{first_launch}\t{dialog_shown}"
+            f"{first_launch}\t{first_device}\t{first_task}"
         )
 
 
