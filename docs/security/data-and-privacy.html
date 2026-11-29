@@ -19,16 +19,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>What leaves your laptop — NodeControl Docs</title>
-    <meta name="description" content="What Node Control sends off the laptop: licence checks, usage statistics, AI requests, unattended logins, and update checks.">
+    <meta name="description" content="What Node Control sends off the laptop: licence checks, usage statistics, anonymous milestone counts, AI requests, unattended logins, and update checks.">
     <link rel="canonical" href="https://nodecontrol.io/docs/security/data-and-privacy.html">
     <meta property="og:title" content="What leaves your laptop — NodeControl Docs">
-    <meta property="og:description" content="What Node Control sends off the laptop: licence checks, usage statistics, AI requests, unattended logins, and update checks.">
+    <meta property="og:description" content="What Node Control sends off the laptop: licence checks, usage statistics, anonymous milestone counts, AI requests, unattended logins, and update checks.">
     <meta property="og:url" content="https://nodecontrol.io/docs/security/data-and-privacy.html">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://nodecontrol.io/images/og/nodecontrol-share.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="What leaves your laptop — NodeControl Docs">
-    <meta name="twitter:description" content="What Node Control sends off the laptop: licence checks, usage statistics, AI requests, unattended logins, and update checks.">
+    <meta name="twitter:description" content="What Node Control sends off the laptop: licence checks, usage statistics, anonymous milestone counts, AI requests, unattended logins, and update checks.">
     <meta name="twitter:image" content="https://nodecontrol.io/images/og/nodecontrol-share.png">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
@@ -222,8 +222,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>The in-app label is <strong>Send anonymous usage statistics</strong>. Counts are sent every 30 minutes and at close, only while that switch is on.</p>
 <p>Usage statistics contain no personal or network data. They are linked to your licence so they can be erased on opt-out.</p>
 <p>A session row holds how long the app ran, how many connections it opened, how many errors it counted, and counts of tasks. It also holds the app version, OS family, OS major version, and architecture. The row is stored against the licence and the install id. The server drops a user name, company, hostname, or machine id if one is sent. The stored counts do not include device configs, hostnames, IP addresses, or the contents of the network.</p>
-<p>Turn it off under <strong>Settings → Privacy</strong> by clearing <strong>Send anonymous usage statistics</strong>. You can delete the session rows from the app, or by emailing privacy@nodecontrol.io.</p>
+<p>Turn it off under <strong>Settings → Privacy</strong> by clearing <strong>Send anonymous usage statistics</strong>. You can delete the session rows from the app, or by emailing privacy@nodecontrol.io. Turning that switch off stops the session usage counts. It does not stop the three one-time anonymous milestone counts below.</p>
 <p>Session rows are kept for 365 days, then folded into monthly totals. Those totals are edition, version, OS family, and the counts. They do not include the licence or the install id.</p>
+<h2 id="milestone-counts">Milestone counts</h2>
+<p>The app sends three anonymous, one-time milestone counts to api.nodecontrol.io: first launch, first device added, and first task run.</p>
+<p>Each ping contains only the event name. It does not contain a licence key, an install id, an email address, device details, or network data. The server stores only a daily aggregate count.</p>
+<p>These three anonymous milestone counts are separate from the optional usage-statistics switch in Settings. Turning usage statistics off stops the session usage counts. It does not stop these three one-time anonymous counts.</p>
 <h2 id="ai-requests-and-the-anonymiser">AI requests and the anonymiser</h2>
 <p>When <strong>Anonymise identifiable data before sending to AI</strong> is on, AI requests go through the anonymiser. Addresses, MAC addresses, serial numbers, and hostnames are replaced with tokens such as <code>[IP_1]</code> and <code>[HOST_1]</code>. You read real names. The provider sees the tokens.</p>
 <p><strong>Show preview before sending data to AI</strong> is off by default. The preview shows those tokens.</p>

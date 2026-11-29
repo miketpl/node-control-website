@@ -70,7 +70,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <main class="legal-page">
         <div class="container">
-            <p>Last updated 15 November 2026.</p>
+            <p>Last updated 29 November 2026.</p>
             <h1>Privacy</h1>
             <p>This notice describes personal data used by the Node Control website, the Free Edition download, the Professional subscription, and the desktop app when it talks to the licence server at api.nodecontrol.io. Node Control is a product of Node Control Ltd.</p>
             <p>Device configs, topology, and credentials stay in the app on your computer. They are not sent to the licence server. The licence server does receive the categories on this page.</p>
@@ -100,6 +100,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <li>Send service email. That includes verification codes, licence keys, device-move codes, a link to manage a subscription, and a product notice such as a version that will stop working.</li>
                 <li>Count which links people follow to the Free form, and which installer downloads start.</li>
                 <li>Store usage counts you choose to send, linked to the licence.</li>
+                <li>Count three anonymous one-time milestones from the app: first launch, first device added, and first task run.</li>
                 <li>Limit repeated requests.</li>
             </ul>
             <p>A Free download does not need an email. The page can issue a Free licence key for the computer you install it on. If you register an install, name and email are required. Organisation and role are optional. Usage statistics can be turned off. The licence still works if they are off.</p>
@@ -129,9 +130,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h2>Usage statistics</h2>
             <p>If you leave usage statistics on, the app sends counts for that session: how long it ran, how many connections it opened, how many errors it counted, and counts of tasks such as topology, backup, and ping. It also sends the app version, OS family, OS major version, and architecture. The row is stored against the licence and the install id. It is not anonymous.</p>
             <p>The server drops a user name, company, hostname, or machine id if the app sends one. The stored counts do not include device configs, hostnames, IP addresses, or the contents of the network.</p>
-            <p>Usage counts are on by default. You can turn them off in Settings. While they are off, the app is not supposed to send these counts. You can delete the session rows from the app, or by emailing privacy@nodecontrol.io.</p>
+            <p>Usage counts are on by default. You can turn them off in Settings. While they are off, the app is not supposed to send these counts. You can delete the session rows from the app, or by emailing privacy@nodecontrol.io. Turning them off stops these session counts. It does not stop the three one-time anonymous milestone counts in the next section.</p>
             <p>Session rows are kept for 365 days, which is the current server setting, then folded into monthly totals. The monthly totals are edition, version, OS family, and the counts. They do not include the licence or the install id. We delete or anonymise those totals on request, or periodically.</p>
             <p>Usage statistics are kept on the basis of legitimate interests. They are aggregate product statistics. While they are session rows they are linked to the licence. You can turn them off, and you can object.</p>
+
+            <h2>Milestone counts</h2>
+            <p>The app sends three anonymous, one-time milestone counts to api.nodecontrol.io: first launch, first device added, and first task run.</p>
+            <p>Each ping contains only the event name. It does not contain a licence key, an install id, an email address, device details, or network data. The server stores only a daily aggregate count.</p>
+            <p>These three anonymous milestone counts are separate from the optional usage-statistics switch in Settings. Turning usage statistics off stops the session usage counts. It does not stop these three one-time anonymous counts.</p>
 
             <h2>Update checks</h2>
             <p>An update check sends the licence key and install id so the server can answer, and it updates the last-seen time on that computer. The statistic that is kept is a daily count of edition, platform, and version. The key and the install id are not written into that count. The code does not delete those daily counts.</p>
