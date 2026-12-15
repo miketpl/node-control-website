@@ -2245,14 +2245,33 @@ def telemetry_post():
         return error(400, "bad_request", "last_flush_at must be an ISO-8601 time.")
     try:
         app_version = clean_text(body.get("app_version"), 32)
+    except ValueError:
+        return error(400, "bad_request", "app_version is missing or the wrong type.")
+    try:
         os_family = clean_text(body.get("os_family"), 32)
+    except ValueError:
+        return error(400, "bad_request", "os_family is missing or the wrong type.")
+    try:
         os_major = clean_text(body.get("os_major"), 16)
+    except ValueError:
+        return error(400, "bad_request", "os_major is missing or the wrong type.")
+    try:
         arch = clean_text(body.get("arch"), 16)
-        duration = _int_field(body.get("session_duration_s"), 86400 * 8)
+    except ValueError:
+        return error(400, "bad_request", "arch is missing or the wrong type.")
+    try:
+        duration = _int_field(body.get("session_duration_s"), 86400 * 365 * 10)
+    except ValueError:
+        return error(400, "bad_request", "session_duration_s is missing or the wrong type.")
+    duration = min(duration, 86400 * 8)
+    try:
         connections = _int_field(body.get("connections_opened"), 1000000)
+    except ValueError:
+        return error(400, "bad_request", "connections_opened is missing or the wrong type.")
+    try:
         errors = _int_field(body.get("errors"), 1000000)
     except ValueError:
-        return error(400, "bad_request", "A telemetry field is missing or the wrong type.")
+        return error(400, "bad_request", "errors is missing or the wrong type.")
     if parse_version(app_version) is None:
         return error(400, "bad_version", "The version is not N.N.N.")
     if arch not in ("arm64", "x86_64"):
