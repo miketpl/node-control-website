@@ -786,6 +786,89 @@ class V1Tests(unittest.TestCase):
         for name in guessed:
             self.assertNotIn(name, stored)
 
+    def _telemetry_body(self, **overrides):
+        body = {
+            "schema": 1,
+            "session_id": "abcdef0123456789",
+            "session_start_at": "2026-10-21T08:00:00Z",
+            "last_flush_at": "2026-10-21T09:00:00Z",
+            "app_version": "0.9.41",
+            "tier": "free",
+            "os_family": "macOS",
+            "os_major": "15",
+            "arch": "arm64",
+            "session_duration_s": 10,
+            "tasks": {"l2_topologies": 1},
+            "connections_opened": 1,
+            "errors": 0,
+        }
+        body.update(overrides)
+        return body
+
+    def _post_telemetry(self, body):
+        return self.client.post(
+            "/api/v1/app/telemetry",
+            json=body,
+            headers=self._headers(self.free["code"], self.install_a),
+        )
+
+    def test_telemetry_clamps_a_long_session_duration(self):
+        self._activate(self.free["code"], self.install_a)
+        accepted = self._post_telemetry(
+            self._telemetry_body(session_duration_s=86400 * 8 + 1)
+        )
+        self.assertEqual(accepted.status_code, 202)
+        self.assertEqual(self._body(accepted), {"accepted": True})
+        db = get_db()
+        row = db.execute("SELECT duration_s FROM telemetry_sessions").fetchone()
+        db.close()
+        self.assertEqual(row["duration_s"], 86400 * 8)
+
+    def test_telemetry_names_a_bad_session_duration(self):
+        self._activate(self.free["code"], self.install_a)
+        for bad in (-1, True, 86400 * 365 * 10 + 1):
+            rejected = self._post_telemetry(
+                self._telemetry_body(session_duration_s=bad)
+            )
+            self.assertEqual(rejected.status_code, 400)
+            err = self._body(rejected)["error"]
+            self.assertEqual(err["code"], "bad_request")
+            self.assertEqual(
+                err["message"],
+                "session_duration_s is missing or the wrong type.",
+            )
+            self.assertIn("request_id", self._body(rejected))
+        db = get_db()
+        count = db.execute("SELECT COUNT(*) AS c FROM telemetry_sessions").fetchone()["c"]
+        db.close()
+        self.assertEqual(count, 0)
+
+    def test_telemetry_names_a_bad_connections_opened(self):
+        self._activate(self.free["code"], self.install_a)
+        rejected = self._post_telemetry(
+            self._telemetry_body(connections_opened=True)
+        )
+        self.assertEqual(rejected.status_code, 400)
+        err = self._body(rejected)["error"]
+        self.assertEqual(err["code"], "bad_request")
+        self.assertEqual(
+            err["message"],
+            "connections_opened is missing or the wrong type.",
+        )
+        cases = {
+            "app_version": "1." + ("0" * 40) + ".1",
+            "os_family": True,
+            "os_major": True,
+            "arch": True,
+            "errors": True,
+        }
+        for name, bad in cases.items():
+            rejected = self._post_telemetry(self._telemetry_body(**{name: bad}))
+            self.assertEqual(rejected.status_code, 400)
+            err = self._body(rejected)["error"]
+            self.assertEqual(err["code"], "bad_request")
+            self.assertEqual(err["message"], f"{name} is missing or the wrong type.")
+
     def test_rate_limit_and_client_ip(self):
         for _ in range(10):
             res = self._activate(self.free["code"], self.install_a)
