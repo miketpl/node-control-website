@@ -18,11 +18,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Palo Alto PAN-OS Rule Analyser | Node Control</title>
-    <meta name="description" content="Palo Alto rule analyser for PAN-OS: pull from Panorama, flag any-any rules, compare policies. Runs in Pro; the trial shows an example view.">
+    <meta name="description" content="Palo Alto rule analyser for PAN-OS: pull from Panorama, flag any-any rules, compare policies. The 14-day Pro trial opens the Firewall Analyser for real.">
     <link rel="canonical" href="https://nodecontrol.io/features/palo-alto-rule-analyser/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Palo Alto PAN-OS Rule Analyser | Node Control">
-    <meta property="og:description" content="Palo Alto rule analyser for PAN-OS: pull from Panorama, flag any-any rules, compare policies. Runs in Pro; the trial shows an example view.">
+    <meta property="og:description" content="Palo Alto rule analyser for PAN-OS: pull from Panorama, flag any-any rules, compare policies. The 14-day Pro trial opens the Firewall Analyser for real.">
     <meta property="og:url" content="https://nodecontrol.io/features/palo-alto-rule-analyser/">
     <meta property="og:image" content="https://nodecontrol.io/images/og/nodecontrol-share.png">
     <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta property="og:image:alt" content="NodeControl. Desktop network operations for network engineers.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Palo Alto PAN-OS Rule Analyser | Node Control">
-    <meta name="twitter:description" content="Palo Alto rule analyser for PAN-OS: pull from Panorama, flag any-any rules, compare policies. Runs in Pro; the trial shows an example view.">
+    <meta name="twitter:description" content="Palo Alto rule analyser for PAN-OS: pull from Panorama, flag any-any rules, compare policies. The 14-day Pro trial opens the Firewall Analyser for real.">
     <meta name="twitter:image" content="https://nodecontrol.io/images/og/nodecontrol-share.png">
     <meta name="twitter:image:alt" content="NodeControl. Desktop network operations for network engineers.">
     <meta name="twitter:site" content="@node_control_">
@@ -52,7 +52,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Is the Firewall Analyser in the 14-day trial?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The trial shows a clickable example view. The analyser does not run until Professional. The trial still includes the Engineer tasks and reports."
+        "text": "The 14-day Pro trial opens the Firewall Analyser for real. The trial still includes the Engineer tasks and reports. After the trial the analyser returns to an example view until Pro."
       }
     },
     {
@@ -147,8 +147,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="container">
             <p><a href="/">Home</a> · <a href="/features/">Features</a></p>
             <h1>Palo Alto PAN-OS firewall rule analyser</h1>
-            <p>The Firewall Rule Analyser in Node Control is a built-in policy inspector for PAN-OS. It sits in Professional, at <a href="/pro/">£25 a month or £255 a year</a>, with no per-device fees. It is not in the Free Edition. In the 14-day trial it shows a clickable example view, but it does not run until Professional.</p>
-            <p>You can still start a 14-day trial, with no card needed, for the Engineer tasks and reports, including L3 and WAN maps and the Security Audit. Monitor, IPAM, the Meraki Configurator, Discover and the Firewall Analyser show clickable example views in the trial, but they are not operational until Professional. After 14 days, Free stays for up to 25 devices. To run the analyser itself, you need Professional.</p>
+            <p>The Firewall Rule Analyser in Node Control is a built-in policy inspector for PAN-OS. It sits in Professional, at <a href="/pro/">£10/mo or £99/yr</a>, with no per-device fees. It is not in the Free Edition. The 14-day Pro trial opens the Firewall Analyser for real.</p>
+            <p>You can still start a 14-day trial, with no card needed, for the Engineer tasks and reports, including L3 and WAN maps and the Security Audit. The 14-day Pro trial opens Monitor, Network Discovery, IPAM, the Firewall Analyser and the Meraki Configurator for real. After the trial they return to example views until Professional. After 14 days, Free stays for up to 25 devices.</p>
             <p>Engineers often search for a Palo Alto rule analyzer when they mean this job: take a PAN-OS rulebase, check it against your own standards, compare it with an earlier policy, and try a proposed rule before anyone commits it.</p>
             <h2>The problem a rule review has to solve</h2>
             <p>A PAN-OS rulebase is easy to grow and hard to read back. Wide rules, missing logging, weak names and forgotten services sit next to the rules you meant to write. You want a review on your laptop, against standards you control, including a pull from Panorama and a comparison with the last policy you stored.</p>
@@ -156,15 +156,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p>The Firewall Rule Analyser is its own tab on Professional. You can load a config file or pull the running config from Panorama, edit your standards, and run Analyse. The inner tabs are Rulebase Analyser, Compare, and Proposed Rule Tester.</p>
             <p>Edit Standards opens a YAML editor, with Reset to Default. The checks include naming and ticket patterns, required logging, limits on source and destination host counts and on port breadth, a flag for any-any rules, a setting so a destination of <code>any</code> with a URL filtering profile is not scored as wide open, and lists of forbidden services and zone pairs. The default forbidden services are tcp/23, udp/69 and tcp/512-514. The checks are deterministic. An empty or unrecognised export fails clearly; it does not pass every check. There is no picker of named industry standards.</p>
             <p>Pull from Panorama fetches the running config and the configuration log over the API. Every pull is stored, the previous pull loads as the baseline, and you pick any stored pull and any device group. Panorama is not a library device type. Compare lists every rule that was added, modified, removed or re-ordered, field by field. Changed By names the admin from the Panorama configuration log, except for a rule that only moved. The Proposed Rule Tester is where you try a rule before you commit it, with object-name autocomplete.</p>
-            <p>The 14-day trial shows a clickable example view of the analyser, but it does not run until Professional. Built-in AI is available on the same page, with a <a href="/docs/settings/ai-llm.html">provider you bring</a> and your own API key. There is no AI subscription and no markup. AI review is ticked by default on the Assess row; AI advisory is shown as well. The deterministic findings do not need a provider.</p>
+            <p>The 14-day Pro trial opens the Firewall Analyser for real. Built-in AI is available on the same page, with a <a href="/docs/settings/ai-llm.html">provider you bring</a> and your own API key. There is no AI subscription and no markup. AI review is ticked by default on the Assess row; AI advisory is shown as well. The deterministic findings do not need a provider.</p>
             <h2>What you get</h2>
-            <p>A Palo Alto / PAN-OS firewall rule analyser in a desktop app for macOS and Windows: editable standards, a Panorama pull with stored baselines, policy compare, and a Proposed Rule Tester. Professional is £25 a month or £255 a year, with no per-device fees. The analyser is a review and testing tool. It does not replace Panorama, and it does not promise a named-standards report.</p>
+            <p>A Palo Alto / PAN-OS firewall rule analyser in a desktop app for macOS and Windows: editable standards, a Panorama pull with stored baselines, policy compare, and a Proposed Rule Tester. Professional is £10/mo or £99/yr, with no per-device fees. The analyser is a review and testing tool. It does not replace Panorama, and it does not promise a named-standards report.</p>
             <h2>Requirements and supported platforms</h2>
-            <p>The app runs on macOS and Windows. The analyser is a PAN-OS tool on Professional and on the AI edition, which is not yet available to buy. Free does not show the tab. In the 14-day trial it shows a clickable example view, but it does not run until Professional. You can load a config file or pull from Panorama. Individual firewalls are managed in the library; Panorama is not a library device type.</p>
+            <p>The app runs on macOS and Windows. The analyser is a PAN-OS tool on Professional and on the AI edition, which is not yet available to buy. The 14-day Pro trial opens the Firewall Analyser for real. After the trial it returns to an example view until Pro. You can load a config file or pull from Panorama. Individual firewalls are managed in the library; Panorama is not a library device type.</p>
             <!-- Screenshot section: no approved Firewall Analyser captures yet. Add Rulebase Analyser, Edit Standards, Compare, Proposed Rule Tester, and Pull from Panorama here later. Do not use topology, terminal, or compliance images. -->
             <h2>FAQ</h2>
             <h3>Is the Firewall Analyser in the 14-day trial?</h3>
-            <p>The trial shows a clickable example view. The analyser does not run until Professional. The trial still includes the Engineer tasks and reports.</p>
+            <p>The 14-day Pro trial opens the Firewall Analyser for real. The trial still includes the Engineer tasks and reports. After the trial the analyser returns to an example view until Pro.</p>
             <h3>Is this only for Palo Alto PAN-OS?</h3>
             <p>Yes. The documentation describes it as a PAN-OS tool. This page does not claim other firewall vendors.</p>
             <h3>Can I pull policies from Panorama?</h3>
@@ -177,7 +177,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <div class="trial-compact" id="free-edition" data-trial-view>
                 <h2>Download Free</h2>
-                <p class="trial-rules">In the 14-day trial it shows a clickable example view, but it does not run until Professional. You need Professional to run the analyser.</p>
+                <p class="trial-rules">The 14-day Pro trial opens the Firewall Analyser for real. After the trial it returns to an example view until Pro.</p>
                 <div class="download-actions">
                     <a class="btn btn-primary" href="/free/?platform=mac">Download for macOS (.dmg)</a>
                     <a class="btn btn-outline" href="/free/?platform=win">Download for Windows (.exe)</a>
@@ -202,10 +202,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="container">
             <div class="footer-bottom">
                 <p>&copy; 2026 Node Control Ltd. Node Control is a product of Node Control Ltd.</p>
-                <p><a href="/">Home</a> · <a href="/features/">Features</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html#cookies" class="nc-cookie-settings">Cookie settings</a></p>
+                <p><a href="/">Home</a> · <a href="/changelog/">Changelog</a> · <a href="/features/">Features</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html#cookies" class="nc-cookie-settings">Cookie settings</a></p>
             </div>
         </div>
     </footer>
-    <script src="/js/main.js?v=20261117signup"></script>
+    <script src="/js/main.js?v=20261218prices"></script>
 </body>
 </html>

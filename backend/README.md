@@ -142,7 +142,7 @@ cd backend && python3 -m unittest test_app test_pro test_v1 test_notify test_ale
 
 ## Professional subscriptions
 
-Pro is a Stripe subscription: £25/month (`STRIPE_PRICE_PRO_MONTHLY`) or £255/year (`STRIPE_PRICE_PRO_ANNUAL`). No VAT is added. The seller is Node Control Ltd and is not VAT registered. Checkout is created by `POST /api/checkout`. The site button stays hidden until `PRO_CHECKOUT_LIVE` in `js/main.js` is set to `true`.
+Pro is a Stripe subscription: £10/mo (`STRIPE_PRICE_PRO_MONTHLY`) or £99/yr (`STRIPE_PRICE_PRO_ANNUAL`). No VAT is added. The seller is Node Control Ltd and is not VAT registered. Checkout is created by `POST /api/checkout`. The site button stays hidden until `PRO_CHECKOUT_LIVE` in `js/main.js` is set to `true`.
 
 The webhook is `https://api.nodecontrol.io/api/stripe/webhook`. In the Stripe Dashboard, send these events:
 
@@ -168,8 +168,8 @@ Free codes stay in SQLite. They are published to `licenses.json` with `GITHUB_PA
 |---|---|
 | `STRIPE_SECRET_KEY` | Secret key. Test mode until checkout is switched on. |
 | `STRIPE_WEBHOOK_SECRET` | Signing secret for `/api/stripe/webhook`. |
-| `STRIPE_PRICE_PRO_MONTHLY` | Price id for £25/month. |
-| `STRIPE_PRICE_PRO_ANNUAL` | Price id for £255/year. |
+| `STRIPE_PRICE_PRO_MONTHLY` | Price id for £10/mo. |
+| `STRIPE_PRICE_PRO_ANNUAL` | Price id for £99/yr. |
 | `GITHUB_PAT_REGISTRATIONS` | Unused while `LEGACY_ALLOWLIST_SYNC` is false. |
 | `PRO_ALLOWLIST_REPO` | Default `miketpl/node-control-registrations`. |
 | `PRO_ALLOWLIST_PATH` | Default `allowlist.json`. |
@@ -187,4 +187,4 @@ Free codes stay in SQLite. They are published to `licenses.json` with `GITHUB_PA
 | `PRO_DOWNLOAD_SECRET` | Signs download tokens. Falls back to `SECRET_KEY`. |
 | `SITE_URL` | `https://nodecontrol.io`. Used for Checkout return URLs. |
 
-Do not set `PRO_CHECKOUT_LIVE` until a test-mode subscription has been checked end to end. The prices stay £25/month and £255/year.
+Do not set `PRO_CHECKOUT_LIVE` until a test-mode subscription has been checked end to end. The prices stay £10/mo and £99/yr.
