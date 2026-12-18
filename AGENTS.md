@@ -42,7 +42,7 @@ Palo Alto, HP/Aruba, Juniper, Arista, Dell, Extreme.
   contact section. Do not describe it as unfinished.
 - Pro checkout is live on the site. "Subscribe to Pro" posts to
   `POST /api/checkout`, using Node Control Ltd's Stripe account. Prices
-  are £10/mo and £99/yr, with no VAT added (the seller is not VAT
+  are £25/mo and £255/yr, with a launch price of £10/mo and £99/yr until 18 March 2027, with no VAT added (the seller is not VAT
   registered). The site footer, terms and privacy name Node Control Ltd
   as seller and data controller.
 
@@ -127,7 +127,7 @@ Do not change the title or the H1 without Mike's own approval.
 - macOS minimum version is not confirmed. Cards say "macOS (Apple silicon
   and Intel)" and do not state a version. The install doc still says macOS
   11 Big Sur or later. Confirm with the developer before changing either.
-- Professional is £10/mo or £99/yr (£8.25/mo billed
+- Professional is £25/mo or £255/yr. The launch price until 18 March 2027 is £10/mo or £99/yr (£8.25/mo billed
   annually, save 17.5%). No VAT is added (the seller is not VAT
   registered). Pro checkout is live on the site. "Subscribe to Pro" posts to
   `POST /api/checkout`, using Node Control Ltd's Stripe account. The site
