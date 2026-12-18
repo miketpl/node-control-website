@@ -1,6 +1,6 @@
 # Network Discovery
 
-> The sidebar page is **Discover**. It is on **Pro** and the **AI** edition. The trial shows it as a clickable example view. It is not operational until Pro. This is not the [subnet scan](../library/subnet-scan.md). Subnet scan is a library import, and that import does run on Free.
+> The sidebar page is **Discover**. It is on **Pro** and the **AI** edition. The 14-day Pro trial opens it for real. After the trial it returns to an example view until Pro. This is not the [subnet scan](../library/subnet-scan.md). Subnet scan is a library import, and that import does run on Free.
 
 Network Discovery is the live, "I don't know what's out there" topology walk. Give it a seed IP and credentials, and it builds a topology map by walking CDP/LLDP neighbours hop by hop — discovering devices that aren't yet in your library.
 

@@ -1,6 +1,6 @@
 # IPAM
 
-> **IPAM** is a sidebar page on **Pro** and the **AI** edition. The trial shows it as a clickable example view. It is not operational until Pro.
+> **IPAM** is a sidebar page on **Pro** and the **AI** edition. The 14-day Pro trial opens it for real. After the trial it returns to an example view until Pro.
 
 IPAM is its own page. It tracks your subnets and how much of each was seen in use.
 

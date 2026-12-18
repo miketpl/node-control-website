@@ -14,7 +14,7 @@ Most things work through the EOS CLI. EOS reads LLDP and the MAC table. From 0.9
 - The MAC table is read for VLAN Port Finder, Find Device (the wired trace), the Discover walk, and the Bandwidth report
 - Find Device's per-port probe on Arista answers from LLDP. CDP is Cisco only
 - Port Utilisation
-- Bandwidth and Path Bandwidth read the EOS route table. The per-VRF pass runs on EOS as well as the Cisco family
+- Bandwidth reads the EOS route table. The per-VRF pass runs on EOS as well as the Cisco family
 - VLAN Port Finder
 - Find Device, traced with EOS MAC-table, LLDP, and LAG commands
 - Inventory reads the model, the serials, and the EOS version from EOS output

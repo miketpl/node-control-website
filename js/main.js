@@ -118,11 +118,11 @@
         const note = document.getElementById('proPriceNote');
         if (!price || !note) return;
         if (selectedProPlan() === 'annual') {
-            price.innerHTML = '£21.25<span>/mo</span>';
-            note.textContent = '£21.25/mo billed annually. £255/year. Save 15%.';
+            price.innerHTML = '<del aria-label="Regular price, 255 pounds a year">£255/yr</del> £99<span>/yr</span>';
+            note.innerHTML = '£8.25/mo billed annually. Save 17.5%.';
         } else {
-            price.innerHTML = '£25<span>/month</span>';
-            note.textContent = 'Or £255/year (£21.25/mo billed annually, save 15%).';
+            price.innerHTML = '<del aria-label="Regular price, 25 pounds a month">£25/mo</del> £10<span>/mo</span>';
+            note.innerHTML = 'Or <del aria-label="Regular price, 255 pounds a year">£255/yr</del> £99/yr (£8.25/mo billed annually, save 17.5%).';
         }
     }
 

@@ -60,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Are L3 and WAN maps in the 14-day trial?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, with every Engineer task and all reports. In the 14-day trial, Discover shows a clickable example view, but the walk does not run until Professional."
+        "text": "Yes, with every Engineer task and all reports. The 14-day Pro trial opens Network Discovery for real."
       }
     },
     {
@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "How does Node Control find neighbours?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The L2 map reads MAC tables, LLDP neighbours, and CDP on Cisco, for devices already in the library. Discover, in Professional, walks those neighbours hop by hop from a seed IP. In the 14-day trial, Discover shows a clickable example view."
+        "text": "The L2 map reads MAC tables, LLDP neighbours, and CDP on Cisco, for devices already in the library. Discover, in Professional, walks those neighbours hop by hop from a seed IP. The 14-day Pro trial opens Network Discovery for real."
       }
     },
     {
@@ -147,16 +147,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="container">
             <p><a href="/">Home</a> · <a href="/features/">Features</a></p>
             <h1>Network topology mapping for L2, L3 and WAN</h1>
-            <p>Node Control is a desktop app for macOS and Windows that draws L2, L3 and WAN topology maps, and can discover neighbours from a seed IP. <a href="/pro/">Professional is £25 a month or £255 a year</a>, with no per-device fees. A 14-day trial, with no card needed, includes L3 and WAN maps and every Engineer task, with no device cap. After 14 days, Free stays for up to 25 devices and still draws the L2 map. In the 14-day trial, Discover shows a clickable example view, but it does not run until Professional.</p>
+            <p>Node Control is a desktop app for macOS and Windows that draws L2, L3 and WAN topology maps, and can discover neighbours from a seed IP. <a href="/pro/">Professional is £10/mo or £99/yr, launch price until 18 March 2027</a>, with no per-device fees. A 14-day trial, with no card needed, includes L3 and WAN maps and every Engineer task, with no device cap. After 14 days, Free stays for up to 25 devices and still draws the L2 map. The 14-day Pro trial opens Network Discovery for real.</p>
             <h2>The problem a map has to solve</h2>
             <p>A useful map has to match the network you are standing in, not a drawing from last year. You need the switch fabric, the routing overlay, and the links between sites, built from what the devices report: MAC tables, LLDP neighbours, CDP on Cisco, and routing and WAN protocols. You also need a way to walk a site you have not documented yet.</p>
             <h2>How Node Control does it</h2>
             <p>The L2 Topology Builder reads each MAC address table, the LLDP neighbours, and CDP on Cisco, and draws an HTML map of switch-to-switch connectivity. It runs on Free, Professional, and in the 14-day trial. Free is limited to 25 devices. Right-click a device on the L2, L3 and WAN maps for SSH, ping and traceroute. On the L2 map, right-click a switch for its MAC table, grouped by VLAN, plus VLANs, spanning tree and trunk ports. Palo Alto and Meraki devices appear as L2 link endpoints, and are mapped properly in the L3 view.</p>
             <p>The L3 Topology Builder is in the 14-day trial, then in Professional. It reads routing tables, OSPF and BGP neighbours, and draws which routers and firewalls peer. The default protocols are OSPF and BGP; EIGRP and static routes can be included. Edges are colour-coded, and several routing instances, including Palo Alto logical routers and Cisco VRFs, are unioned and annotated. Watcher of The WAN is the cross-site map of BGP, IPsec and MPLS links, also in the trial, then in Professional.</p>
-            <p>Discover is a separate page in Professional. It is not an Engineer task. Give it a seed IP and it walks CDP neighbours on Cisco and LLDP neighbours hop by hop, including devices not yet in your library. The map updates live, with an optional ping sweep. You right-click a node to choose what to add. In the 14-day trial, Discover shows a clickable example view, but the walk does not run until Professional.</p>
+            <p>Discover is a separate page in Professional. It is not an Engineer task. Give it a seed IP and it walks CDP neighbours on Cisco and LLDP neighbours hop by hop, including devices not yet in your library. The map updates live, with an optional ping sweep. You right-click a node to choose what to add. The 14-day Pro trial opens Network Discovery for real.</p>
             <p>Each run writes a self-contained HTML file on your machine, with configs, inventory and maps saved locally. The app talks to our server to check its licence and look for updates. It also sends three anonymous one-time counts: first launch, first device added, and first task run. Usage counts are separate, and you can switch those off. On Professional, Monitor can colour L2 cables for Cisco IOS, IOS-XE and NX-OS ports. Lab Export, in the trial and then in Professional, can turn a saved map into a Cisco CML 2.10 or EVE-NG Community 6.2 lab.</p>
             <h2>What you get</h2>
-            <p>L2, L3 and WAN maps in one desktop app. L2 stays in the Free Edition for up to 25 devices. L3, WAN and every Engineer task are in the 14-day trial, with no device cap and no card needed. Discover starts from a seed IP and walks neighbours automatically in Professional. In the 14-day trial it shows a clickable example view, but the walk does not run until Professional. Professional is £25 a month or £255 a year. After the trial, L3, WAN and Discover stay on Professional. Free has no time limit at the 25-device cap.</p>
+            <p>L2, L3 and WAN maps in one desktop app. L2 stays in the Free Edition for up to 25 devices. L3, WAN and every Engineer task are in the 14-day trial, with no device cap and no card needed. Discover starts from a seed IP and walks neighbours automatically in Professional. The 14-day Pro trial opens Network Discovery for real. Professional is £10/mo or £99/yr, launch price until 18 March 2027. After the trial, L3, WAN and Discover stay on Professional. Free has no time limit at the 25-device cap.</p>
             <h2>Requirements and supported platforms</h2>
             <p>The app runs on macOS and Windows. There is no Linux build, and no agent on the devices. L2 and L3 maps run against the library; Discover starts from a seed IP. L2 topology works on Cisco IOS, IOS-XE and NX-OS, HP ProCurve, Aruba AOS-CX and OS-Switch, Juniper Junos, Arista EOS, Dell OS6 and OS10, and Extreme EXOS and VSP. On Arista EOS it does not use the MAC table. L3 support includes Cisco, Palo Alto PAN-OS, Juniper and Arista. WAN support also includes Velocloud and Viptela. Pure Layer 2 devices do not appear on the L3 map.</p>
             <h2>Maps</h2>
@@ -197,9 +197,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h3>Is Layer 2 topology mapping in the Free Edition?</h3>
             <p>Yes. It runs on Free, on Professional, and in the 14-day trial. After the trial, Free stays for up to 25 devices, with no time limit.</p>
             <h3>Are L3 and WAN maps in the 14-day trial?</h3>
-            <p>Yes, with every Engineer task and all reports. In the 14-day trial, Discover shows a clickable example view, but the walk does not run until Professional.</p>
+            <p>Yes, with every Engineer task and all reports. The 14-day Pro trial opens Network Discovery for real.</p>
             <h3>How does Node Control find neighbours?</h3>
-            <p>The L2 map reads MAC tables, LLDP neighbours, and CDP on Cisco, for devices already in the library. Discover, in Professional, walks those neighbours hop by hop from a seed IP. In the 14-day trial, Discover shows a clickable example view.</p>
+            <p>The L2 map reads MAC tables, LLDP neighbours, and CDP on Cisco, for devices already in the library. Discover, in Professional, walks those neighbours hop by hop from a seed IP. The 14-day Pro trial opens Network Discovery for real.</p>
             <h3>Where are the maps saved?</h3>
             <p>Each run writes a timestamped HTML file on your machine. Re-running within about ten minutes reuses cached data unless you tick Skip cache.</p>
             <h3>Does it work on a mixed-vendor network?</h3>
@@ -207,7 +207,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <div class="trial-compact" id="free-edition" data-trial-view>
                 <h2>Download Free</h2>
-                <p class="trial-rules">A 14-day trial, with no card needed, includes L3 and WAN maps and every Engineer task, with no device cap. After 14 days, Free stays for up to 25 devices and still draws the L2 map. In the 14-day trial, Discover shows a clickable example view, but it does not run until Professional.</p>
+                <p class="trial-rules">A 14-day trial, with no card needed, includes L3 and WAN maps and every Engineer task, with no device cap. After 14 days, Free stays for up to 25 devices and still draws the L2 map. The 14-day Pro trial opens Network Discovery for real.</p>
                 <div class="download-actions">
                     <a class="btn btn-primary" href="/free/?platform=mac">Download for macOS (.dmg)</a>
                     <a class="btn btn-outline" href="/free/?platform=win">Download for Windows (.exe)</a>
@@ -235,10 +235,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="container">
             <div class="footer-bottom">
                 <p>&copy; 2026 Node Control Ltd. Node Control is a product of Node Control Ltd.</p>
-                <p><a href="/">Home</a> · <a href="/features/">Features</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html#cookies" class="nc-cookie-settings">Cookie settings</a></p>
+                <p><a href="/">Home</a> · <a href="/changelog/">Changelog</a> · <a href="/features/">Features</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html#cookies" class="nc-cookie-settings">Cookie settings</a></p>
             </div>
         </div>
     </footer>
-    <script src="/js/main.js?v=20261117signup"></script>
+    <script src="/js/main.js?v=20261218launch"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ The app opens on a Home page. A left sidebar is how you move between pages. The 
 
 There is no top row of tabs. If an older page in these docs still says "tab" for Engineer, Reports, or Monitor, read that as the page of that name in the sidebar.
 
-On Free the sidebar is **Home**, **Engineer**, **Reports**, and **File Transfer**. The status bar shows a **FREE VERSION** badge. The trial shows Monitor, Discover, IPAM, the Meraki Configurator, and the Firewall Analyser as clickable example views. They are not operational until Pro. After the trial, Free does not show them. AI stays on the AI edition. The **Update** tab is the AI edition only. It is not on Pro or Free.
+On Free the sidebar is **Home**, **Engineer**, **Reports**, and **File Transfer**. The status bar shows a **FREE VERSION** badge. The 14-day trial opens the full Pro app, including Monitor, Network Discovery, IPAM, Meraki Configurator, Firewall Analyser and Pathfinder. After the trial they return to example views until Pro. AI stays on the AI edition. The **Update** tab is the AI edition only. It is not on Pro or Free.
 
 ## Home
 
@@ -76,11 +76,11 @@ These are their own sidebar pages, not tasks inside the Engineer command bar:
 
 - **Reports** — on Free this page runs the Inventory report only
 - **File Transfer** — the page is on Free, Pro, and the AI edition, including the local server and the remote client. The File Transfer task in the dropdown is Pro
-- **Monitor** (the trial shows a clickable example view; not operational until Pro)
-- **Discover** (the trial shows a clickable example view; not operational until Pro). This is not the Library Updater
-- **IPAM** (the trial shows a clickable example view; not operational until Pro)
-- **Meraki Configurator** (the trial shows a clickable example view; not operational until Pro)
-- The firewall rule analyser (the trial shows a clickable example view; not operational until Pro)
+- **Monitor** (the 14-day Pro trial opens it for real)
+- **Discover** (the 14-day Pro trial opens it for real). This is not the Library Updater
+- **IPAM** (the 14-day Pro trial opens it for real)
+- **Meraki Configurator** (the 14-day Pro trial opens it for real)
+- The firewall rule analyser (the 14-day Pro trial opens it for real)
 - **Update** (AI edition only; not on Pro or Free)
 - **AI** (AI edition; not on Free)
 

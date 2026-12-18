@@ -1444,6 +1444,15 @@ select.form-input {
     color: var(--cyan);
     margin-bottom: 8px;
 }
+.pricing-price del,
+.pro-price del,
+.download-tier-price del {
+    font-size: 0.55em;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-right: 0.35em;
+    text-decoration: line-through;
+}
 .pricing-price span {
     font-size: 1rem;
     font-weight: 400;

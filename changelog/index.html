@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TC3ZN5NN');</script>
+<!-- End Google Tag Manager -->
+<link rel="stylesheet" href="/css/consent.css?v=20261115consent">
+<script src="/js/consent.js?v=20261115consent"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog — Node Control</title>
+    <meta name="description" content="Node Control 1.0.0 release notes. What changed in Free, and what the 14-day Pro trial and Pro open.">
+    <link rel="canonical" href="https://nodecontrol.io/changelog/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Changelog — Node Control">
+    <meta property="og:description" content="Node Control 1.0.0 release notes. What changed in Free, and what the 14-day Pro trial and Pro open.">
+    <meta property="og:url" content="https://nodecontrol.io/changelog/">
+    <meta property="og:image" content="https://nodecontrol.io/images/og/nodecontrol-share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NodeControl. Desktop network operations for network engineers.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Changelog — Node Control">
+    <meta name="twitter:description" content="Node Control 1.0.0 release notes. What changed in Free, and what the 14-day Pro trial and Pro open.">
+    <meta name="twitter:image" content="https://nodecontrol.io/images/og/nodecontrol-share.png">
+    <meta name="twitter:image:alt" content="NodeControl. Desktop network operations for network engineers.">
+    <meta name="twitter:site" content="@node_control_">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/css/style.css?v=20261122hero5">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TC3ZN5NN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <nav class="navbar" id="navbar" style="background: rgba(11, 15, 20, 0.98);">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <picture>
+                    <source type="image/webp" srcset="/images/logo-lockup.webp 1x, /images/logo-lockup@2x.webp 2x">
+                    <img src="/images/logo-lockup.png" srcset="/images/logo-lockup.png 1x, /images/logo-lockup@2x.png 2x" alt="NodeControl" class="nav-logo-img" width="166" height="40">
+                </picture>
+                <span class="nav-logo-text">Node<span class="cyan">Control</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/#pricing">Pricing</a></li>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/changelog/">Changelog</a></li>
+                <li><a href="/#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="legal-page">
+        <div class="container">
+            <h1>Changelog</h1>
+            <p>Version 1.0.0 follows 0.9.48. Install over the existing copy. The library, settings and credentials are kept.</p>
+            <p>Free and Pro are the same app. A task or report that needs Pro runs on the 14-day Pro trial or with Pro.</p>
+
+            <h2>Free and Pro</h2>
+            <p>These changes are in Free and in Pro.</p>
+
+            <h2>Certificate checks</h2>
+            <ul>
+                <li>API connections check the server certificate before an API key or password is sent.</li>
+                <li>Meraki, Cisco API Console and GitHub library sync always check. Certificates installed in Windows or macOS are trusted where the operating system store can be used.</li>
+                <li>Catalyst Center, ISE and Panorama, Panorama in the Firewall Analyser, and an OpenAI-compatible or Ollama endpoint each have a certificate check choice: Check, Check with my CA file, or Don't check. Don't check asks you to confirm.</li>
+                <li>Connections set up before this version keep working with checking off until you choose. They are marked as carried over. New connections check by default.</li>
+                <li>A failed check says why in plain words and confirms that nothing was sent. Error messages and logs no longer include API keys or passwords.</li>
+            </ul>
+
+            <h2>Reports and the device library</h2>
+            <ul>
+                <li>A device whose commands all failed is counted as failed, with the first error in its row. A device where some commands failed, or where nothing usable was read, is counted as partial and its row says why. A device that only logged in is no longer counted as OK.</li>
+                <li>The device library type filter lists each type once. Router and Routers, and the same for switches, firewalls and access points, find the same devices. Saved library data is unchanged.</li>
+                <li>Reports and Config Compliance Audit name each device by its library hostname, or from its prompt by that vendor's rule.</li>
+                <li>Inventory labels IOS-XE devices by model, so an ISR, CSR1000V, Catalyst 8000V or IOL router is no longer shown as a switch. Junos switches are no longer shown as routers. Dell OS10 switches get a switch label.</li>
+                <li>Inventory fills the model for a ProCurve or Aruba OS-Switch, such as a 2530, from the system description already returned. The stack collection diagnostic block is no longer in the report you send on. The same detail stays in the log.</li>
+                <li>Asset Lifecycle uses the same ProCurve model and shows the vendor as ProCurve, matching Inventory. Aruba CX is unchanged.</li>
+                <li>Health grades ProCurve and Aruba OS-Switch log lines by their own severity letter, and no longer counts the show-log legend as events.</li>
+                <li>Change Summary reads Cisco syslog times that include milliseconds as the full timestamp.</li>
+                <li>Site Subnets keeps management interfaces.</li>
+                <li>Config Compliance Audit accepts a hostname rule on Junos and Extreme EXOS when the device's own hostname form names that host. A wrong name is still a finding.</li>
+                <li>MAC vendor lookups name the QEMU/KVM prefix 52:54:00.</li>
+            </ul>
+
+            <h2>Scheduled reports</h2>
+            <ul>
+                <li>Nothing runs when Node Control starts. A schedule whose time passed while Node Control was closed is skipped. It is not caught up later.</li>
+                <li>Schedules saved by an earlier version are paused after this update. Open Schedules and press Confirm on each one you want to keep.</li>
+                <li>A scheduled report never opens a window. A report that needs the credentials window is skipped, with a log line. Run it from the Reports tab. Catalyst Center and Meraki reports run as scheduled.</li>
+                <li>Each schedule has one Enabled switch. Next Run shows the date and time of the next run.</li>
+                <li>Each schedule saves the Site, Device Types and Credentials profile it was saved with, and shows them in Runs with. Only the profile name is saved. A deleted credentials profile is no longer offered.</li>
+                <li>Device Types counts every spelling of a type. Firewalls Only finds devices saved as Firewall or Firewalls, and the same for switches, routers and access points.</li>
+                <li>The Reports tab refreshes its site list and target summary each time you open it. A credentials profile picked with the mouse stays picked.</li>
+            </ul>
+
+            <h2>Maps you already run</h2>
+            <ul>
+                <li>On L2, L3 and WAN maps: zoom with the buttons or Ctrl and the mouse wheel, drag to pan, Fit, and 1:1. Search by name, IP address, role, vendor or site. Filter by role, vendor, site or link type. Click a device or a link for its details, including vendor, model and site from the library when those are known.</li>
+                <li>Devices you drag stay where you put them. Reset layout puts them back.</li>
+                <li>Export the map as you see it, as SVG, PNG or a draw.io diagram. Filtered-out devices are left out. Visio and PDF export are on the Sites and Monitor map tabs.</li>
+                <li>On the L2 map, a neighbour that is not one of your scanned devices is labelled by the hostname or management address it advertises. Neighbours heard on a management port no longer draw links.</li>
+                <li>A Sites page shows your sites on one overview, built from L2 topology runs you have already done. Each site shows how many devices it has and when it was last mapped. Pick a site to open its newest L2 map. A device's site is its library site code first, then the site taken from its hostname.</li>
+            </ul>
+
+            <h2>SSH logins</h2>
+            <ul>
+                <li>A failed login writes one warning line per attempt: the device, the driver, the error type and a short reason. No traceback, no device output and no credentials.</li>
+                <li>A device with no SSH algorithm in common is stopped after one attempt.</li>
+                <li>A device that closes the connection before login is retried once after 3 seconds, then reported as a connection failure.</li>
+                <li>Credentials a device has rejected are not sent again with another driver.</li>
+                <li>A device that starts closing connections after a rejected login is treated as locked out. Node Control waits 5, 10, 20 and then 40 seconds, 75 seconds at most, and tries credentials it has not tried yet.</li>
+                <li>Logins still work with devices that need SHA-1 key exchange and ssh-rsa host keys.</li>
+                <li>Each login opens one connection to the device, not three. Devices that limit connections per source no longer reset the login for that reason.</li>
+                <li>The interactive terminal no longer sends the IOS terminal width and terminal length commands to a Cisco ASA. Paging on an ASA is turned off for that session only, as before.</li>
+            </ul>
+
+            <h2>Verify Device Types, Stop, and credentials</h2>
+            <ul>
+                <li>Verify Device Types no longer shows a Palo Alto firewall as HP ProCurve. The next run corrects a type already saved wrongly. A device whose type you locked is left as it is.</li>
+                <li>The summary says how many devices were checked and how many were skipped because their type is locked.</li>
+                <li>Stop reaches the task that is running, including Save Config, Find Device, Config Compliance Audit, Remediate and Verify Device Types. After Stop, no new device or command is started. The task ends with a summary of what was done and what was not.</li>
+                <li>A named credential profile, or Manual, is the only one sent. Per-device-type rows are used only when Profile is All. With a named profile those rows are greyed out. Setting a row back to Use Default clears that saved choice.</li>
+                <li>Reports and Discover follow the profile chosen in their own dialog.</li>
+                <li>The per-type list includes every login type Node Control connects to, including Junos, Aruba CX, Dell OS10 and FortiGate. It also appears when every device in the run is the same type.</li>
+            </ul>
+
+            <h2>SSH and TLS crypto audit</h2>
+            <ul>
+                <li>SSH and TLS Crypto Audit is a built-in task. It needs no separate install. It checks SSH and HTTPS keys and algorithms without logging in, and never uses credentials.</li>
+                <li>Each row is PASS, WARN, FAIL or UNREACHABLE. A CSV and an HTML report are saved. WARN and FAIL rows include a recommended fix. The commands are guidance to review. The audit does not send them.</li>
+                <li>Free can run the built-in audit on ticked devices and on private subnets. Custom scripts still need the 14-day Pro trial or Pro.</li>
+                <li>A subnet scan accepts private IPv4 ranges only, finds which ports answer, then checks only those. Stop during a subnet scan saves a partial report.</li>
+                <li>A TLS port that still accepts a version older than TLS 1.2 is a FAIL. An expired certificate is a FAIL. One that expires within 30 days is a WARN. Weak SSH ciphers and MACs are a WARN. The Policy button changes these rules. Reset to defaults puts the recommended settings back.</li>
+            </ul>
+
+            <h2>Windows Hello and start-up</h2>
+            <ul>
+                <li>With Require biometric auth turned on, Windows opens Node Control only after Windows Hello confirms who you are. If Hello is not set up, the app opens as before. macOS is unchanged.</li>
+                <li>The main window opens before the report history is read. A second launch brings the open window forward. A splash shows while the window is built.</li>
+            </ul>
+
+            <h2>Pro and the 14-day Pro trial</h2>
+            <p>The 14-day trial opens the full Pro app, including Monitor, Network Discovery, IPAM, Meraki Configurator, Firewall Analyser and Pathfinder. After the trial they return to example views until Pro. Before this version, a trial showed them as example views. The tabs open when the trial starts, with no restart. When the trial ends, those tabs return to example views, with no restart, and work running in them stops. Start the trial from Help, Start trial. A Pro install is unchanged by that trial behaviour.</p>
+
+            <h2>Sites, L3 and WAN</h2>
+            <ul>
+                <li>On Pro and on the trial, the Sites overview includes L3 and WAN runs and the links between sites. When Monitor has polled devices, each site shows how many are up or down.</li>
+                <li>Both switches of an MLAG pair, or of a VRRP or HSRP pair, get the same role on the L3 and WAN maps. They stay as two nodes. Firewalls and WAN routers are not changed by that pairing.</li>
+                <li>A default gateway that is only the management network's gateway no longer draws a line to the Internet cloud. A default route to a real internet provider on a data port still does.</li>
+                <li>The WAN map shows your sites and the links between them. Provider and Internet clouds appear when you tick Show provider clouds. The option is off by default. A provider name set in WAN setup labels the cloud when it serves one site.</li>
+                <li>The WAN map shows BGP, OSPF and EIGRP neighbours between scanned devices and names provider clouds by remote AS, from the show commands already on the WAN list.</li>
+                <li>WAN setup on the Sites tab, on Pro, lets you name a site and its WAN providers. Prepare WAN run for this site picks the site and Watcher of The WAN. It does not start a run.</li>
+            </ul>
+
+            <h2>Monitor</h2>
+            <ul>
+                <li>The Monitor map shows temperature, fans and power supplies from what each poll already reads. Busy links are coloured by utilisation. A port-channel with some members down is marked. Link status is shown on L3 and WAN maps from the same poll.</li>
+                <li>Warn and Crit levels are remembered. Alert thresholds sets CPU, memory and interface levels for alerts and table colours separately from the map.</li>
+                <li>The map has a Status filter, a Live section in the details panel, sparklines of the last 20 rounds, and an optional Follow mode.</li>
+                <li>The toolbar is grouped into poll, schedule, map and AI controls. Pause stops new automatic polls and pings until you resume.</li>
+            </ul>
+
+            <h2>Network Discovery</h2>
+            <p>The Network Discovery map has search, filters for role, vendor, link type and depth, a details panel, and PNG, SVG, draw.io, Visio and PDF export.</p>
+
+            <h2>Pathfinder</h2>
+            <ul>
+                <li>Pathfinder traces the path from a Cisco IOS or IOS-XE, Arista EOS or Juniper Junos device to a destination. It shows every hop with round-trip time and loss, by the address that replied, as each hop is found. It only reads, so it also runs in Safe Mode. On Free it is shown greyed, with the upgrade note. It runs on the 14-day Pro trial and on Pro.</li>
+                <li>With one device ticked, that device is the source. Right-click a device on the topology, L3 or Monitor map and choose Pathfinder from here.</li>
+                <li>On the Monitor map the path can glow. Show on Live Map turns that on or off. Replay, Pause and Reset redraw the result already in the window.</li>
+                <li>Find the path MTU is off by default. Repeat the trace is off by default. With either left off, Pathfinder sends what it sent before those options existed.</li>
+                <li>Pathfinder can trace from a Meraki device through the Dashboard API, using the Meraki API key saved in Settings. No device login is used. VRF, probes, hop pings and path MTU are not available from a Meraki source, because Live Tools has no such options.</li>
+                <li>If the source device refuses a command, Pathfinder names the device and the probe and says that nothing more was sent. VRF names are case-sensitive.</li>
+                <li>Hops are shown by the address that replied. They are not named from the library. With reverse DNS ticked, a hop that has a reverse DNS name shows it marked DNS.</li>
+                <li>Reached destination is Yes when the destination address itself replied last.</li>
+                <li>The window opens maximised. The areas can be resized, and the sizes are remembered.</li>
+            </ul>
+
+            <h2>VLAN Port Finder, VRFs, and Meraki reports</h2>
+            <ul>
+                <li>VLAN Port Finder reads port VLAN membership on Dell OS10 and Extreme switches, and its rows say how many ports matched. On the 14-day Pro trial and on Pro.</li>
+                <li>A device that refuses the VRF list is treated as having no VRFs. Its error text is not used as VRF names. VRF tables are read by their columns on IOS, IOS-XE, NX-OS, Arista EOS and IOS-XR.</li>
+                <li>A VRF typed in the L3 map is checked before it is used in a traceroute. The traceroute destination box starts empty. Leaving it blank skips path discovery.</li>
+                <li>Meraki Org Health can also save a zip of the data the report already read, as JSON and CSV, with no extra API calls. Secrets are always removed. Client data is masked by default.</li>
+                <li>Meraki Config Dump is a new read-only report. It sends GET requests only, and it asks you to confirm before it starts. In this version no configuration setting is approved for reading yet, so a run saves the Org Health data and no configuration settings. Secrets are always removed. Stop saves a partial zip marked incomplete.</li>
+            </ul>
+
+            <h2>Security Audit</h2>
+            <ul>
+                <li>A Cisco PSIRT lookup that fails is shown as an error, never as zero advisories. The report lists each software version with its result or the error in plain words, and says at the top when the result is not clean.</li>
+                <li>Cisco Nexus switches are looked up by their bare release. ASA, FTD and FXOS are no longer queried as IOS-XE. Classic IOS is looked up as IOS. Software the lookup does not cover is listed as not checked, with the reason.</li>
+                <li>Settings, Cisco API, has a group for PSIRT security advisories. The client ID and secret are kept on this computer. The secret is not shown again after it is saved.</li>
+            </ul>
+
+            <h2>Free after the trial</h2>
+            <ul>
+                <li>Free includes the Sites overview built from L2 maps you have already run. The L3 and WAN overview, and WAN setup, are on Pro and on the 14-day trial.</li>
+                <li>Free can run the built-in SSH and TLS crypto audit. Custom scripts need the trial or Pro.</li>
+                <li>After the trial, Monitor, Network Discovery, IPAM, Meraki Configurator, Firewall Analyser and Pathfinder return to example views until Pro. The Monitor example view keeps Visio, PDF and Alert thresholds greyed out, and Pause stays on Pro.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Node Control Ltd. Node Control is a product of Node Control Ltd.</p>
+                <p><a href="/">Home</a> · <a href="/changelog/">Changelog</a> · <a href="/docs/">Docs</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html#cookies" class="nc-cookie-settings">Cookie settings</a></p>
+            </div>
+        </div>
+    </footer>
+    <script src="/js/main.js?v=20261218launch"></script>
+</body>
+</html>
