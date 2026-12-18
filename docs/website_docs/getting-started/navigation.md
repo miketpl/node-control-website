@@ -4,7 +4,7 @@ The app opens on a Home page. A left sidebar is how you move between pages. The 
 
 There is no top row of tabs. If an older page in these docs still says "tab" for Engineer, Reports, or Monitor, read that as the page of that name in the sidebar.
 
-On Free the sidebar is **Home**, **Engineer**, **Reports**, and **File Transfer**. The status bar shows a **FREE VERSION** badge. The 14-day Pro trial opens Monitor, Network Discovery, IPAM, the Meraki Configurator and the Firewall Analyser for real. After the trial they return to example views until Pro. AI stays on the AI edition. The **Update** tab is the AI edition only. It is not on Pro or Free.
+On Free the sidebar is **Home**, **Engineer**, **Reports**, and **File Transfer**. The status bar shows a **FREE VERSION** badge. The 14-day trial opens the full Pro app, including Monitor, Network Discovery, IPAM, Meraki Configurator, Firewall Analyser and Pathfinder. After the trial they return to example views until Pro. AI stays on the AI edition. The **Update** tab is the AI edition only. It is not on Pro or Free.
 
 ## Home
 

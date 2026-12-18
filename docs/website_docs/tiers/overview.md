@@ -47,7 +47,7 @@ The AI edition is separate. It runs nine specialist AI agents on infrastructure 
 
 Free is a working copy for a small estate.
 
-A new activation starts a 14-day trial when the computer can be recognised and has not had one. One trial per computer. A computer that cannot be recognised, or that already had a trial, still gets Free. For those 14 days it includes all Engineer tasks, all reports, your own AI provider, and no device cap. The 14-day Pro trial opens Monitor, Network Discovery, IPAM, the Firewall Analyser and the Meraki Configurator for real. After the trial they return to example views until Pro. After 14 days the trial ends, and the limits below are what remains.
+A new activation starts a 14-day trial when the computer can be recognised and has not had one. One trial per computer. A computer that cannot be recognised, or that already had a trial, still gets Free. For those 14 days it includes all Engineer tasks, all reports, your own AI provider, and no device cap. The 14-day trial opens the full Pro app, including Monitor, Network Discovery, IPAM, Meraki Configurator, Firewall Analyser and Pathfinder. After the trial they return to example views until Pro. After 14 days the trial ends, and the limits below are what remains.
 
 ### What you get
 
